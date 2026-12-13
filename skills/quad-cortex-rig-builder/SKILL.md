@@ -1,11 +1,11 @@
 ---
 name: quad-cortex-rig-builder
-description: Build 8-scene PA-ready Neural DSP Quad Cortex presets over USB-HID, analyze Spotify/YouTube setlists, configure post-cab solo boosts, and optionally generate Neural DSP X (.xml) desktop plugin presets.
+description: Build 8-scene PA-ready Neural DSP Quad Cortex presets over USB-HID, analyse Spotify/YouTube setlists, configure post-cab solo boosts, and optionally generate Neural DSP X (.xml) desktop plugin presets.
 ---
 
 # Quad Cortex Rig Builder
 
-Build 8-scene PA-ready Neural DSP Quad Cortex presets over USB-HID, analyze Spotify/YouTube setlists, configure post-cab solo boosts, and optionally generate Neural DSP X (.xml) desktop plugin presets.
+Build 8-scene PA-ready Neural DSP Quad Cortex presets over USB-HID, analyse Spotify/YouTube setlists, configure post-cab solo boosts, and optionally generate Neural DSP X (.xml) desktop plugin presets.
 
 ---
 
@@ -15,7 +15,7 @@ Build 8-scene PA-ready Neural DSP Quad Cortex presets over USB-HID, analyze Spot
 - Designing multi-scene cover band banks derived from Spotify or YouTube setlists
 - Taming live PA reverbs and cab sims for front-of-house clarity
 - Adding clean solo boosts that cut through a full band mix
-- Auto-leveling scenes so every song transition feels seamless
+- Auto-levelling scenes so every song transition feels seamless
 
 ---
 
@@ -194,7 +194,7 @@ After saving, verify by calling `list_empty_slots` again to confirm the slot cou
 When generating companion presets for Neural DSP X desktop plugins (e.g., Quad Cortex plugin, Archetype suites), follow JUCE `ValueTree` binary `.xml` conventions:
 
 - Preset names must be **4–20 character ASCII strings** (no Unicode, no leading/trailing spaces).
-- The `.xml` file is a serialized `ValueTree` — parameter IDs map 1:1 with the hardware unit where applicable.
+- The `.xml` file is a serialised `ValueTree` — parameter IDs map 1:1 with the hardware unit where applicable.
 - Scene count and block layout should mirror the Quad Cortex preset for cross-platform consistency.
 
-Use these desktop presets as reference renders or DJI templates when the band rehearses without hardware.
+Use these desktop presets as reference renders or DAW templates when the band rehearses without hardware.
