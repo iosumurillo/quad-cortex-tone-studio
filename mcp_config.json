@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "quad-cortex-tone-studio-qc": {
+      "command": "python",
+      "args": [
+        "${PLUGIN_ROOT}/scripts/launch_qc_mcp.py"
+      ]
+    }
+  }
+}

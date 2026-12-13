@@ -1,0 +1,18 @@
+{
+  "name": "quad-cortex-tone-studio",
+  "displayName": "Quad Cortex Tone Studio",
+  "version": "1.0.0",
+  "description": "Design 8-scene PA-ready Quad Cortex presets, solo boosts, and Neural DSP X rigs from Spotify or YouTube setlists directly over USB-HID.",
+  "author": {
+    "name": "Iosu Murillo",
+    "url": "https://github.com/JosThornson"
+  },
+  "homepage": "https://github.com/JosThornson/quad-cortex-tone-studio",
+  "repository": "https://github.com/JosThornson/quad-cortex-tone-studio",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Build an 8-scene PA-ready preset bank on my Quad Cortex for this Spotify playlist",
+    "Create a dedicated 8-scene song preset with synced delay and controlled hall reverb",
+    "Add a clean +4 dB post-cab solo boost across my lead scenes"
+  ]
+}
