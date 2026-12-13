@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.png" width="112" alt="Quad Cortex Tone Studio Logo" />
+</p>
+
 # Quad Cortex Tone Studio
 
 **AI-powered 8-scene live PA rig builder for the Neural DSP Quad Cortex — directly over USB-HID.**
@@ -9,13 +13,13 @@ Stop clicking through menus. Tell your AI assistant what you need on stage and w
 ## Features
 
 ### 🔌 Direct USB-HID Control
-Talks straight to the Quad Cortex via [`lexasoft123/qc-mcp`](https://github.com/lexasoft123/qc-mcp) — no Cortex Control UI scraping, no USBPcap driver headaches. Clean, fast, bidirectional MIDI-over-USB communication with zero middlemen.
+Talks straight to the Quad Cortex via [`lexasoft123/qc-mcp`](https://github.com/lexasoft123/qc-mcp) — no Cortex Control UI scraping, no USBPcap driver headaches. Clean, fast, bidirectional USB-HID protocol with zero middlemen.
 
 ### 🎛️ Full 8-Scene (A–H) Preset Architecture
 Every scene from A through H is first-class: name it, populate it, reorder blocks, and switch between them seamlessly. **TRAILS ON** spillover ensures reverb and delay tails ring out across scene changes so nothing gets chopped mid-wash.
 
 ### 🎵 Spotify & YouTube Ingestion — No API Keys Required
-Drop a playlist or song link and `scripts/spotify_ingest.py` pulls tempo, key, and mood metadata so the AI can suggest tone pairings that actually fit the setlist. Works with both Spotify and YouTube URLs out of the box.
+Drop a public playlist or song link and `scripts/spotify_ingest.py` extracts the full track and artist list (without API keys) so the AI can group your setlist into coherent tonal banks and dedicated song presets. Works with both Spotify and YouTube URLs out of the box.
 
 ### 🎚️ Live PA / XLR Engineering Defaults
 Purpose-built for front-of-house and solo-performer scenarios:
