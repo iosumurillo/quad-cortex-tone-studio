@@ -45,7 +45,7 @@ The AI won't blow up your board:
 ### From Antigravity CLI / GitHub
 
 ```bash
-agy plugin install https://github.com/JosThornson/quad-cortex-tone-studio
+agy plugin install https://github.com/iosumurillo/quad-cortex-tone-studio
 ```
 
 ### Prerequisites
