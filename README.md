@@ -29,7 +29,7 @@ Purpose-built for front-of-house and solo-performer scenarios:
 - **Pre-Delay + High-Pass Valhalla / Nordic Hall reverbs** — lush ambience that never muddies the vocal pocket.
 - **+4 dB post-cab solo boosts** — instant lead lift without re-stomping gain stages.
 
-### 📦 Full CorOS 4.1+ Native Amp & FX Catalog + PCOM Plugin Blocks
+### 📦 Full CorOS 4.1+ Native Amp & FX Catalogue + PCOM Plugin Blocks
 Complete access to every amp, cab, and effect in CorOS 4.1+, plus third-party **PCOM plugin blocks**:
 
 - Archetype Nolly X
@@ -64,7 +64,7 @@ On first launch, `scripts/launch_qc_mcp.py` **automatically provisions everythin
 | **Quad Cortex (USB)** | Connected via USB with CorOS 3.x / 4.1+ firmware. |
 | **Windows USB Driver** | Install Neural DSP's official driver (bundled with **Cortex Control**). **Close Cortex Control** before Direct-mode writes on Windows (USB-HID exclusive access). |
 | **Linux udev Rules** | Grant non-root HID access to vendor `152a`:<br>`echo 'SUBSYSTEM=="hidraw", ATTRS{idVendor}=="152a", MODE="0666"' \| sudo tee /etc/udev/rules.d/70-quad-cortex.rules && sudo udevadm control --reload-rules && sudo udevadm trigger` |
-| **PCOM Plugins *(optional)*** | To use Archetype Nolly X, Soldano SLO-100 X, or Archetype John Mayer X blocks on the QC grid, link your Neural DSP account and licenses on the unit (CorOS 4.1+). |
+| **PCOM Plugins *(optional)*** | To use Archetype Nolly X, Soldano SLO-100 X, or Archetype John Mayer X blocks on the QC grid, link your Neural DSP account and licences on the unit (CorOS 4.1+). |
 
 #### Optional Manual Installer Scripts
 
@@ -97,7 +97,7 @@ Try these with your AI assistant once the plugin is loaded:
 
 ---
 
-## Credits & License
+## Credits & Licence
 
 | | |
 |---|---|
@@ -105,7 +105,7 @@ Try these with your AI assistant once the plugin is loaded:
 | **Hardware & Firmware** | [Neural DSP](https://neuraldsp.com) for the Quad Cortex and CorOS ecosystem |
 | **Plugin Author** | Josu Murillo — GitHub: [@iosumurillo](https://github.com/iosumurillo) · Cortex Cloud: **@JosThorson** |
 
-### License
+### Licence
 
 This project is released under the **MIT License**. See [LICENSE](LICENSE) for full details.
 

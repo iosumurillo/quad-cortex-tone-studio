@@ -9,5 +9,5 @@
   - Enable `TRAILS = 1` on delays and reverbs for seamless scene switching.
   - Tame hall reverbs with `PRE DELAY` (`45–60 ms`), `HIGH PASS` (`250–300 Hz`), and `LOW PASS` (`4500 Hz`) so pick attack stays clear in a live mix.
 - **Clean Solo Volume Boost:** Apply solo volume boosts (`+3.5` to `+5.5 dB`) on the **post-cab `OUTPUT VOLUME`** parameter (scene-varying) rather than only pushing pre-amp gain, so compression and saturation do not swallow the volume jump.
-- **Full 8-Scene Utilization:** Default to populating all **8 scenes (A–H)** with clear, descriptive `scene_labels` so the guitarist has every song section and dynamic nuance one footswitch away.
+- **Full 8-Scene Utilisation:** Default to populating all **8 scenes (A–H)** with clear, descriptive `scene_labels` so the guitarist has every song section and dynamic nuance one footswitch away.
 - **Neural DSP X Desktop Plugin Presets:** When generating `.xml` presets for Neural DSP X plugins (e.g., Archetype: John Mayer X, Nolly X, Soldano SLO-100 X), enforce the strict **4–20 character** preset name limit with allowed ASCII characters only.
