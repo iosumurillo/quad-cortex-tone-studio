@@ -1,5 +1,7 @@
 """Portable zero-config launcher for lexasoft123/qc-mcp (Windows / macOS / Linux).
 
+Automatically provisions an isolated venv and installs qc-mcp on first launch.
+Falls back to the GitHub ZIP archive if `git` is not installed, so only Python 3.10+ is required.
 All diagnostic messages go strictly to stderr so stdout remains clean for MCP JSON-RPC.
 """
 import os
@@ -7,6 +9,9 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+
+QC_MCP_GIT_URL = "git+https://github.com/lexasoft123/qc-mcp"
+QC_MCP_ZIP_URL = "https://github.com/lexasoft123/qc-mcp/archive/refs/heads/main.zip"
 
 
 def _venv_exe(venv_dir: Path) -> Path:
@@ -21,10 +26,22 @@ def _venv_pip(venv_dir: Path) -> Path:
     return venv_dir / "bin" / "pip"
 
 
+def _check_linux_udev() -> None:
+    if sys.platform.startswith("linux"):
+        udev_rule = Path("/etc/udev/rules.d/70-quad-cortex.rules")
+        if not udev_rule.exists():
+            sys.stderr.write(
+                "[quad-cortex-tone-studio] Note (Linux): USB-HID permissions may require udev rules:\n"
+                "  echo 'SUBSYSTEM==\"hidraw\", ATTRS{idVendor}==\"152a\", MODE=\"0666\"' | "
+                "sudo tee /etc/udev/rules.d/70-quad-cortex.rules && "
+                "sudo udevadm control --reload-rules && sudo udevadm trigger\n"
+            )
+            sys.stderr.flush()
+
+
 def _bootstrap_venv(venv_dir: Path) -> Path:
     sys.stderr.write(
-        "[quad-cortex-tone-studio] First-time setup: installing qc-mcp into "
-        f"{venv_dir} (this runs once)...\n"
+        f"[quad-cortex-tone-studio] First-time setup: installing qc-mcp into {venv_dir} (runs once)...\n"
     )
     sys.stderr.flush()
     venv_dir.parent.mkdir(parents=True, exist_ok=True)
@@ -34,8 +51,9 @@ def _bootstrap_venv(venv_dir: Path) -> Path:
         stderr=sys.stderr,
     )
     pip = _venv_pip(venv_dir)
+    install_target = QC_MCP_GIT_URL if shutil.which("git") else QC_MCP_ZIP_URL
     subprocess.check_call(
-        [str(pip), "install", "--quiet", "git+https://github.com/lexasoft123/qc-mcp"],
+        [str(pip), "install", "--quiet", install_target],
         stdout=sys.stderr,
         stderr=sys.stderr,
     )
@@ -46,6 +64,8 @@ def _bootstrap_venv(venv_dir: Path) -> Path:
 
 
 def main() -> None:
+    _check_linux_udev()
+
     # 1. Existing local venv (~/.gemini/tools/qc-mcp/.venv) — fastest path
     venv_dir = Path.home() / ".gemini" / "tools" / "qc-mcp" / ".venv"
     exe = _venv_exe(venv_dir)
@@ -60,20 +80,17 @@ def main() -> None:
     # 3. uvx if installed (subprocess.call is safe for Windows stdio MCP pipes)
     uvx = shutil.which("uvx")
     if uvx:
-        raise SystemExit(
-            subprocess.call(
-                [uvx, "--from", "git+https://github.com/lexasoft123/qc-mcp", "qc-mcp", *sys.argv[1:]]
-            )
-        )
+        pkg = QC_MCP_GIT_URL if shutil.which("git") else QC_MCP_ZIP_URL
+        raise SystemExit(subprocess.call([uvx, "--from", pkg, "qc-mcp", *sys.argv[1:]]))
 
-    # 4. Auto-bootstrap isolated venv with Python + pip (zero manual setup!)
+    # 4. Auto-bootstrap isolated venv with Python + pip (works even without git or uv!)
     try:
         exe = _bootstrap_venv(venv_dir)
         raise SystemExit(subprocess.call([str(exe), *sys.argv[1:]]))
     except Exception as exc:
         sys.stderr.write(
             f"[quad-cortex-tone-studio] Auto-install failed: {exc}\n"
-            "Ensure Python 3.10+ and git are installed, or install uv (https://docs.astral.sh/uv/).\n"
+            "Ensure Python 3.10+ with pip is installed, or install uv (https://docs.astral.sh/uv/).\n"
         )
         raise SystemExit(1)
 
