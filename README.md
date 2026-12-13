@@ -95,7 +95,7 @@ Try these with your AI assistant once the plugin is loaded:
 |---|---|
 | **USB-HID MCP Transport** | [`lexasoft123/qc-mcp`](https://github.com/lexasoft123/qc-mcp) — the backbone that makes direct Quad Cortex control possible |
 | **Hardware & Firmware** | [Neural DSP](https://neuraldsp.com) for the Quad Cortex and CorOS ecosystem |
-| **Plugin Author** | Jos Thornson ([@JosThornson](https://github.com/JosThornson)) |
+| **Plugin Author** | Josu Murillo ([@iosumurillo](https://github.com/iosumurillo)) |
 
 ### License
 
