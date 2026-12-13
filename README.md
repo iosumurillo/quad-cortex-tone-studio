@@ -52,15 +52,23 @@ The AI won't blow up your board:
 agy plugin install https://github.com/iosumurillo/quad-cortex-tone-studio
 ```
 
+### Automatic First-Run Setup (Zero Config)
+
+On first launch, `scripts/launch_qc_mcp.py` **automatically provisions everything needed** in an isolated virtual environment (`~/.gemini/tools/qc-mcp/.venv`) and installs [`lexasoft123/qc-mcp`](https://github.com/lexasoft123/qc-mcp) — even if you do **not** have `uv` or `git` installed (it automatically falls back to the GitHub ZIP archive).
+
 ### Prerequisites
 
 | Requirement | Details |
 |---|---|
-| **Quad Cortex** | Connected via USB to the host machine |
-| **`uv` / `uvx`** | Python package runner — install from [astral.sh](https://astral.sh) or run the bundled helper scripts below |
-| **Cortex Control** | Close before Direct-mode writes on Windows (USB-HID exclusive lock) |
+| **Python 3.10+** | Must be available as `python` in `PATH` with `pip` enabled (or `uv`/`uvx` from [astral.sh](https://docs.astral.sh/uv/)). |
+| **Quad Cortex (USB)** | Connected via USB with CorOS 3.x / 4.1+ firmware. |
+| **Windows USB Driver** | Install Neural DSP's official driver (bundled with **Cortex Control**). **Close Cortex Control** before Direct-mode writes on Windows (USB-HID exclusive access). |
+| **Linux udev Rules** | Grant non-root HID access to vendor `152a`:<br>`echo 'SUBSYSTEM=="hidraw", ATTRS{idVendor}=="152a", MODE="0666"' \| sudo tee /etc/udev/rules.d/70-quad-cortex.rules && sudo udevadm control --reload-rules && sudo udevadm trigger` |
+| **PCOM Plugins *(optional)*** | To use Archetype Nolly X, Soldano SLO-100 X, or Archetype John Mayer X blocks on the QC grid, link your Neural DSP account and licenses on the unit (CorOS 4.1+). |
 
-#### Install `qc-mcp` Helper Scripts
+#### Optional Manual Installer Scripts
+
+If you prefer pre-installing `qc-mcp` manually before opening Antigravity:
 
 **Windows (PowerShell):**
 
@@ -95,7 +103,7 @@ Try these with your AI assistant once the plugin is loaded:
 |---|---|
 | **USB-HID MCP Transport** | [`lexasoft123/qc-mcp`](https://github.com/lexasoft123/qc-mcp) — the backbone that makes direct Quad Cortex control possible |
 | **Hardware & Firmware** | [Neural DSP](https://neuraldsp.com) for the Quad Cortex and CorOS ecosystem |
-| **Plugin Author** | Josu Murillo ([@iosumurillo](https://github.com/iosumurillo)) |
+| **Plugin Author** | Josu Murillo — GitHub: [@iosumurillo](https://github.com/iosumurillo) · Cortex Cloud: **@JosThorson** |
 
 ### License
 
